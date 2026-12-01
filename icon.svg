@@ -1,182 +1,102 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <!-- Background gelap elegan agar objek putih sangat kontras -->
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0F172A" />
       <stop offset="100%" stop-color="#1E293B" />
     </linearGradient>
 
-    <!-- Cahaya ambient lembut -->
     <radialGradient id="ambientGlow" cx="25%" cy="20%" r="75%">
-      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.32" />
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.35" />
       <stop offset="60%" stop-color="#0EA5E9" stop-opacity="0.08" />
       <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
     </radialGradient>
 
-    <!-- Gradasi kertas utama -->
     <linearGradient id="paperGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="100%" stop-color="#F8FAFC" />
     </linearGradient>
 
-    <!-- Gradasi lipatan sudut kertas -->
     <linearGradient id="foldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#E2E8F0" />
       <stop offset="100%" stop-color="#CBD5E1" />
     </linearGradient>
 
-    <!-- Aksen Indigo premium -->
     <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#6366F1" />
       <stop offset="100%" stop-color="#4338CA" />
     </linearGradient>
-
-    <!-- Bayangan halus -->
-    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#020617" flood-opacity="0.45" />
-    </filter>
-    <filter id="penShadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.28" />
-    </filter>
   </defs>
 
-  <style>
-    /* Efek kertas mengambang lembut */
-    .note-group {
-      animation: floatNote 5s ease-in-out infinite;
-      transform-origin: 256px 256px;
-    }
-
-    /* Efek bayangan di belakang kertas ikut bernapas */
-    .back-sheet {
-      animation: floatBack 5s ease-in-out infinite;
-      transform-origin: 256px 256px;
-    }
-
-    /* Cahaya ambient berkedip sangat halus */
-    .glow-pulse {
-      animation: pulseGlow 6s ease-in-out infinite;
-    }
-
-    /* Animasi centang 1 & 2 */
-    .check-draw-1 {
-      stroke-dasharray: 26;
-      stroke-dashoffset: 26;
-      animation: drawCheck1 4.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-    }
-
-    .check-draw-2 {
-      stroke-dasharray: 26;
-      stroke-dashoffset: 26;
-      animation: drawCheck2 4.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-    }
-
-    /* Animasi garis catatan aktif yang sedang ditulis */
-    .line-write {
-      transform-origin: 204px 312px;
-      animation: writeLine 4.8s ease-in-out infinite;
-    }
-
-    /* Animasi pena bergerak menulis */
-    .pen-anim {
-      animation: movePen 4.8s ease-in-out infinite;
-      transform-origin: 318px 344px;
-    }
-
-    @keyframes floatNote {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
-    }
-
-    @keyframes floatBack {
-      0%, 100% { transform: rotate(-6deg) translateY(0px); }
-      50% { transform: rotate(-4.5deg) translateY(-4px); }
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.75; }
-      50% { opacity: 1; }
-    }
-
-    @keyframes drawCheck1 {
-      0%, 8% { stroke-dashoffset: 26; opacity: 0; }
-      10% { opacity: 1; }
-      24%, 88% { stroke-dashoffset: 0; opacity: 1; }
-      96%, 100% { stroke-dashoffset: 0; opacity: 0; }
-    }
-
-    @keyframes drawCheck2 {
-      0%, 22% { stroke-dashoffset: 26; opacity: 0; }
-      24% { opacity: 1; }
-      38%, 88% { stroke-dashoffset: 0; opacity: 1; }
-      96%, 100% { stroke-dashoffset: 0; opacity: 0; }
-    }
-
-    @keyframes writeLine {
-      0%, 35% { transform: scaleX(0.25); opacity: 0.45; }
-      62%, 88% { transform: scaleX(1); opacity: 1; }
-      96%, 100% { transform: scaleX(0.25); opacity: 0.45; }
-    }
-
-    @keyframes movePen {
-      0%, 35% { transform: translate(0px, 0px) rotate(0deg); }
-      45% { transform: translate(12px, -3px) rotate(-3deg); }
-      54% { transform: translate(24px, 1px) rotate(2deg); }
-      62% { transform: translate(34px, -2px) rotate(-2deg); }
-      82% { transform: translate(34px, -2px) rotate(-2deg); }
-      95%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-    }
-  </style>
-
-  <!-- Background Squircle -->
+  <!-- Background -->
   <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
-  <rect class="glow-pulse" width="512" height="512" rx="112" fill="url(#ambientGlow)" />
+  <rect width="512" height="512" rx="112" fill="url(#ambientGlow)">
+    <animate attributeName="opacity" values="0.65;1;0.65" dur="5s" repeatCount="indefinite" />
+  </rect>
 
-  <!-- Lembar kertas kedua di belakang (memberi dimensi) -->
-  <rect class="back-sheet" x="128" y="96" width="256" height="320" rx="28" fill="#334155" opacity="0.55" />
+  <!-- Kertas kedua di belakang -->
+  <rect x="128" y="96" width="256" height="320" rx="28" fill="#334155" opacity="0.55" transform="rotate(-6 256 256)">
+    <animateTransform attributeName="transform" type="rotate" values="-6 256 256; -4.5 256 256; -6 256 256" dur="4.5s" repeatCount="indefinite" />
+  </rect>
 
-  <!-- Grup Kertas Utama & Konten -->
-  <g class="note-group" filter="url(#softShadow)">
-    <!-- Kertas utama dengan sudut kanan atas terlipat -->
+  <!-- Grup Kertas Utama (mengambang) -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -7; 0 0" keyTimes="0; 0.5; 1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" dur="4.5s" repeatCount="indefinite" />
+
+    <!-- Bayangan kertas -->
+    <path d="M158 106 L336 106 L394 164 L394 402 C394 417.5 381.5 430 366 430 L158 430 C142.5 430 130 417.5 130 402 L130 134 C130 118.5 142.5 106 158 106 Z" fill="#020617" opacity="0.32" />
+
+    <!-- Kertas utama dengan sudut terlipat -->
     <path d="M152 94 L330 94 L388 152 L388 390 C388 405.5 375.5 418 360 418 L152 418 C136.5 418 124 405.5 124 390 L124 122 C124 106.5 136.5 94 152 94 Z" fill="url(#paperGrad)" />
 
-    <!-- Bayangan halus di bawah lipatan -->
+    <!-- Bayangan lipatan -->
     <path d="M330 144 L388 152 L388 166 L342 154 Z" fill="#0F172A" opacity="0.08" />
 
     <!-- Lipatan sudut kertas -->
     <path d="M330 94 L388 152 L348 152 C338 152 330 144 330 134 Z" fill="url(#foldGrad)" />
 
-    <!-- Garis Judul (kontras gelap di atas putih) -->
+    <!-- Garis Judul -->
     <rect x="160" y="144" width="124" height="16" rx="8" fill="#0F172A" />
 
-    <!-- Item 1: Centang selesai -->
+    <!-- Item 1 -->
     <rect x="160" y="196" width="28" height="28" rx="9" fill="url(#accentGrad)" />
-    <path class="check-draw-1" d="M167.5 210 L172.5 215 L181.5 204.5" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M167.5 210 L172.5 215 L181.5 204.5" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24" stroke-dashoffset="24">
+      <animate attributeName="stroke-dashoffset" values="24;24;0;0;24" keyTimes="0;0.08;0.24;0.9;1" dur="4.8s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.09;0.88;0.96;1" dur="4.8s" repeatCount="indefinite" />
+    </path>
     <rect x="204" y="204" width="144" height="12" rx="6" fill="#334155" />
 
-    <!-- Item 2: Centang selesai -->
+    <!-- Item 2 -->
     <rect x="160" y="250" width="28" height="28" rx="9" fill="url(#accentGrad)" />
-    <path class="check-draw-2" d="M167.5 264 L172.5 269 L181.5 258.5" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M167.5 264 L172.5 269 L181.5 258.5" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24" stroke-dashoffset="24">
+      <animate attributeName="stroke-dashoffset" values="24;24;0;0;24" keyTimes="0;0.22;0.38;0.9;1" dur="4.8s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.21;0.23;0.88;0.96;1" dur="4.8s" repeatCount="indefinite" />
+    </path>
     <rect x="204" y="258" width="118" height="12" rx="6" fill="#64748B" />
 
-    <!-- Item 3: Sedang ditulis -->
+    <!-- Item 3 (garis sedang ditulis) -->
     <rect x="160" y="304" width="28" height="28" rx="9" fill="none" stroke="#94A3B8" stroke-width="3.5" />
-    <rect class="line-write" x="204" y="312" width="106" height="12" rx="6" fill="#94A3B8" />
+    <rect x="204" y="312" width="28" height="12" rx="6" fill="#94A3B8">
+      <animate attributeName="width" values="28;28;106;106;28" keyTimes="0;0.35;0.65;0.88;1" dur="4.8s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.5;0.5;1;1;0.5" keyTimes="0;0.35;0.65;0.88;1" dur="4.8s" repeatCount="indefinite" />
+    </rect>
 
     <!-- Garis pendek tambahan -->
     <rect x="160" y="362" width="92" height="10" rx="5" fill="#CBD5E1" />
   </g>
 
-  <!-- Pena Minimalis Elegan (bergerak menulis) -->
-  <g class="pen-anim" filter="url(#penShadow)">
-    <g transform="translate(310, 326) rotate(38)">
-      <!-- Badan Pena -->
+  <!-- Pena Minimalis (bergerak menulis) -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 0; 14 -3; 28 1; 42 -2; 42 -2; 0 0" keyTimes="0;0.35;0.45;0.55;0.65;0.88;1" dur="4.8s" repeatCount="indefinite" />
+    <g transform="translate(304, 326) rotate(38)">
+      <!-- Bayangan pena -->
+      <rect x="-9" y="-92" width="24" height="86" rx="8" fill="#020617" opacity="0.22" />
+      <!-- Badan pena -->
       <rect x="-12" y="-96" width="24" height="82" rx="8" fill="#1E293B" stroke="#FFFFFF" stroke-width="3" />
-      <!-- Cincin Aksen Emas/Amber -->
+      <!-- Cincin emas -->
       <rect x="-10.5" y="-32" width="21" height="8" rx="2" fill="#F59E0B" />
-      <!-- Klip Pena -->
+      <!-- Klip pena -->
       <rect x="-3" y="-86" width="6" height="28" rx="3" fill="#6366F1" />
-      <!-- Ujung Pena -->
+      <!-- Ujung pena -->
       <path d="M-10.5 -16 L10.5 -16 L0 6 Z" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round" />
       <circle cx="0" cy="4" r="2.8" fill="#4F46E5" />
     </g>
