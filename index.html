@@ -186,8 +186,8 @@
 
     /* Hero Summary Card */
     .hero-card {
-      background: linear-gradient(135deg, #4f46e5 0%, #0284c7 60%, #10b981 100%);
-      color: #ffffff;
+      background: var(--hero-bg, linear-gradient(135deg, #4f46e5 0%, #0284c7 60%, #10b981 100%));
+      color: var(--hero-text, #ffffff);
       border-radius: 22px;
       padding: 20px;
       box-shadow: var(--shadow-md);
@@ -258,7 +258,7 @@
       border: 1px solid rgba(255, 255, 255, 0.35);
       background: rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(6px);
-      color: #ffffff;
+      color: var(--hero-text, #ffffff);
       font-weight: 700;
       font-size: 0.9rem;
       padding: 10px 14px;
@@ -320,6 +320,57 @@
       font-size: 1rem;
       font-weight: 800;
     }
+
+    /* Pengaturan Warna Kotak Atas */
+    .ht-preview {
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      color: var(--hero-text, #ffffff);
+      background: var(--hero-bg);
+      box-shadow: var(--shadow-sm);
+    }
+    .ht-preview strong { display: block; font-size: 1rem; font-weight: 800; }
+    .ht-preview span { font-size: 0.8rem; opacity: 0.9; }
+    .ht-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 12px 0 6px;
+    }
+    .ht-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ht-preset {
+      width: 44px;
+      height: 32px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      padding: 0;
+    }
+    .ht-preset.active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+    .ht-colors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .ht-color-item { display: flex; flex-direction: column; gap: 4px; font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+    .ht-color-item input[type="color"] {
+      width: 100%;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 3px;
+      cursor: pointer;
+    }
+    .ht-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ht-row select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    .ht-actions { margin-top: 14px; }
 
     /* Filter & Search Bar */
     .controls-card {
@@ -1308,6 +1359,57 @@
             <button type="submit" class="btn-primary">+ Tambah</button>
           </form>
           <div id="unitManageList" class="manage-list"></div>
+        </div>
+
+        <!-- Warna Kotak Atas -->
+        <div class="settings-card">
+          <div class="settings-header">
+            <h2>🎨 Warna Kotak Atas</h2>
+          </div>
+          <div class="ht-preview" id="heroThemePreview">
+            <strong>Daftar Belanja Saya</strong>
+            <span>Pratinjau warna kotak di halaman Daftar Belanja</span>
+          </div>
+
+          <span class="ht-label">Pilihan cepat</span>
+          <div class="ht-presets" id="heroThemePresets"></div>
+
+          <span class="ht-label">Atur warna sendiri</span>
+          <div class="ht-colors">
+            <label class="ht-color-item">Warna 1
+              <input type="color" id="heroColor1" oninput="onHeroColorInput()" />
+            </label>
+            <label class="ht-color-item">Warna 2
+              <input type="color" id="heroColor2" oninput="onHeroColorInput()" />
+            </label>
+            <label class="ht-color-item">Warna 3
+              <input type="color" id="heroColor3" oninput="onHeroColorInput()" />
+            </label>
+          </div>
+
+          <div class="ht-row">
+            <div>
+              <span class="ht-label">Arah gradien</span>
+              <select id="heroAngle" onchange="onHeroColorInput()">
+                <option value="135">Diagonal ↘</option>
+                <option value="45">Diagonal ↗</option>
+                <option value="90">Horizontal →</option>
+                <option value="180">Vertikal ↓</option>
+              </select>
+            </div>
+            <div>
+              <span class="ht-label">Warna tulisan</span>
+              <select id="heroTextMode" onchange="onHeroColorInput()">
+                <option value="auto">Otomatis</option>
+                <option value="light">Putih</option>
+                <option value="dark">Gelap</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ht-actions">
+            <button type="button" class="btn-secondary" onclick="resetHeroTheme()">↺ Kembalikan Warna Awal</button>
+          </div>
         </div>
 
         <!-- Hapus Semua Data -->
@@ -2836,9 +2938,104 @@
     }
 
     // =========================
+    // TEMA WARNA KOTAK ATAS
+    // =========================
+    const HERO_THEME_KEY = 'catatanku_hero_theme_v1';
+    const DEFAULT_HERO_THEME = { c1: '#4f46e5', c2: '#0284c7', c3: '#10b981', angle: 135, text: 'auto' };
+    const HERO_PRESETS = [
+      { name: 'Bawaan', c1: '#4f46e5', c2: '#0284c7', c3: '#10b981' },
+      { name: 'Sunset', c1: '#f97316', c2: '#ef4444', c3: '#ec4899' },
+      { name: 'Laut', c1: '#38bdf8', c2: '#2563eb', c3: '#1e3a8a' },
+      { name: 'Hutan', c1: '#22c55e', c2: '#0d9488', c3: '#065f46' },
+      { name: 'Ungu', c1: '#8b5cf6', c2: '#c026d3', c3: '#db2777' },
+      { name: 'Gelap', c1: '#475569', c2: '#1e293b', c3: '#0f172a' },
+      { name: 'Pastel', c1: '#fde68a', c2: '#fbcfe8', c3: '#bae6fd' }
+    ];
+    let heroTheme = { ...DEFAULT_HERO_THEME };
+
+    function loadHeroTheme() {
+      try {
+        const raw = localStorage.getItem(HERO_THEME_KEY);
+        if (raw) heroTheme = { ...DEFAULT_HERO_THEME, ...JSON.parse(raw) };
+      } catch (e) {
+        heroTheme = { ...DEFAULT_HERO_THEME };
+      }
+    }
+
+    function saveHeroTheme() {
+      try { localStorage.setItem(HERO_THEME_KEY, JSON.stringify(heroTheme)); } catch (e) {}
+    }
+
+    function heroIsLight(c1, c2, c3) {
+      const lum = (hex) => {
+        const n = parseInt(hex.slice(1), 16);
+        const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+        return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      };
+      return (lum(c1) + lum(c2) + lum(c3)) / 3 > 0.62;
+    }
+
+    function applyHeroTheme() {
+      const t = heroTheme;
+      const bg = `linear-gradient(${t.angle}deg, ${t.c1} 0%, ${t.c2} 60%, ${t.c3} 100%)`;
+      let dark = t.text === 'dark';
+      if (t.text === 'auto') dark = heroIsLight(t.c1, t.c2, t.c3);
+      const root = document.documentElement.style;
+      root.setProperty('--hero-bg', bg);
+      root.setProperty('--hero-text', dark ? '#0f172a' : '#ffffff');
+    }
+
+    function renderHeroThemeSettings() {
+      const t = heroTheme;
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      set('heroColor1', t.c1);
+      set('heroColor2', t.c2);
+      set('heroColor3', t.c3);
+      set('heroAngle', String(t.angle));
+      set('heroTextMode', t.text);
+
+      const wrap = document.getElementById('heroThemePresets');
+      if (!wrap) return;
+      wrap.innerHTML = HERO_PRESETS.map((p, i) => {
+        const active = p.c1 === t.c1 && p.c2 === t.c2 && p.c3 === t.c3 ? ' active' : '';
+        return `<button type="button" class="ht-preset${active}" title="${p.name}" onclick="chooseHeroPreset(${i})" style="background: linear-gradient(135deg, ${p.c1}, ${p.c2}, ${p.c3});"></button>`;
+      }).join('');
+    }
+
+    function onHeroColorInput() {
+      heroTheme.c1 = document.getElementById('heroColor1').value;
+      heroTheme.c2 = document.getElementById('heroColor2').value;
+      heroTheme.c3 = document.getElementById('heroColor3').value;
+      heroTheme.angle = parseInt(document.getElementById('heroAngle').value, 10) || 135;
+      heroTheme.text = document.getElementById('heroTextMode').value;
+      applyHeroTheme();
+      saveHeroTheme();
+      renderHeroThemeSettings();
+    }
+
+    function chooseHeroPreset(i) {
+      const p = HERO_PRESETS[i];
+      heroTheme.c1 = p.c1; heroTheme.c2 = p.c2; heroTheme.c3 = p.c3;
+      applyHeroTheme();
+      saveHeroTheme();
+      renderHeroThemeSettings();
+    }
+
+    function resetHeroTheme() {
+      heroTheme = { ...DEFAULT_HERO_THEME };
+      applyHeroTheme();
+      saveHeroTheme();
+      renderHeroThemeSettings();
+      if (typeof showToast === 'function') showToast('Warna kotak atas dikembalikan ke awal', 'success');
+    }
+
+    // =========================
     // BOOTSTRAP APP
     // =========================
     loadData();
+    loadHeroTheme();
+    applyHeroTheme();
+    renderHeroThemeSettings();
     renderCategoryDropdowns();
     renderUnitDropdown();
     renderManageLists();
